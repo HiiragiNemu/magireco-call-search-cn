@@ -14,14 +14,14 @@
     "myfile/attendance-app-v7.js": "6a55196ac7a4d4b1a73b595ac158d09e157ca7b0bd425a040eca2639065328b1",
     "myfile/callTable.js": "aa98531854c680066ae3e8683a9feb022b371dc415ae494a6146bfb78dc06f24",
     "myfile/charaAt.js": "c5221f32575138e5ff3efa4a2e17796f23e5d6992031dc121a941191745a1c0e",
-    "myfile/story-app-v7.js": "1a5e3db5252ed06a23f45c578e609dc7ec473e6495a69b1d474a67e2bd9a9652",
+    "myfile/story-app-v7.js": "1ca0d21cbd6612dce1659968fca03e5137ba9fabaa283b6858607de2cfdefd53",
     "myfile/story-route-bridge-v1.js": "adfb00126847eea5910d17c7ff46119b4464afb0c8cd2610c7f0d7248dffa3cb",
     "myfile/story-title-editor-v2.js": "a6a93b7e8f082be93c725e8bc36b9ce684f81e32647d21b530480c1fd6ff9e3d",
     "myfile/theme-mode-v1.js": "3ce4d8b68a678d0aba196f41a02053eaa73a886e1a6f17be10d44cd5c3954646",
     "myfile/tools-suite.js": "ddf162fb0f1adb36d8a43afbe487980d633dc7d2fd60136c9fc3553676de244d",
     "runes.html": "7b83134e8e752b563f2402203107c83093e030655b37fa0e13db74b90a92317b",
     "story-title-editor.html": "bf19cbea1c1a7e3741fb404c66cf881aeef55d4c2a46c2a85cd6a6a1257233a6",
-    "story.html": "a3cc14dc05f154b9895f56ff0387030f03290481a00e27e429767cd263af556e",
+    "story.html": "2c7ec0035fc4f1658f575a7d971d2ebd050e4ac31e1955f74846baaf0226e727",
     "data/translation-audit-v5.json": "9d64dba9e489b81f314a7490551d88a5ef1e776ebbe7795801af24e37d668d2f",
     "myfile/hamburger-menu-v23.js": "4b050d48ac0a2ee3e60e2ecbc4448972ef7515bdae68a15970ae4f1714725e57",
     "data/character-catalog.json": "d016a89412d8538432e59a42dce1c8b8ca649021ebe37e8b3ce7c037464601b7",
@@ -29,7 +29,8 @@
     "myfile/site-correction-v2.js": "2b8f0884383a4b3456f26c446f9d0fddf080f18621f314e73587dede6101e534",
     "myfile/charaBox_png.css": "4c22589764586bb58d35660c416458807d02fa0951250d8bafca7d0d1be7ca68",
     "img/png/索拉娜的母亲.png": "2823cd5af2042abff2e4f563ac657f3e99b05d98e02a40261f5c1cd4a879359f",
-    "img/png/莉娜.png": "fc5ebb98478ae1dc6eda05a6dc3c9c880019805517df7e336974c3e28319c764"
+    "img/png/莉娜.png": "fc5ebb98478ae1dc6eda05a6dc3c9c880019805517df7e336974c3e28319c764",
+    "data/story-v6/manifest.json": "4231f727784319f7d6dfa3d1ade9dbef90d6a53ab5942db609a4e3ea26b4e654"
   },
   "communityUpdate": {
     "group": "858083286",

@@ -64,8 +64,9 @@
       input.name = 'storyType';
       input.value = entry.key;
       input.checked = true;
-      label.title = `${entry.key} · ${entry.count.toLocaleString()} 条`;
-      label.append(input, document.createTextNode(`${categoryLabel(entry.key)}（${entry.count.toLocaleString()}）`));
+      const count = entry.count + (entry.searchAdditions?.entries?.length || 0);
+      label.title = `${entry.key} · ${count.toLocaleString()} 条`;
+      label.append(input, document.createTextNode(`${categoryLabel(entry.key)}（${count.toLocaleString()}）`));
       nodes.storyTypeOptions.appendChild(label);
     }
   }
@@ -238,7 +239,7 @@
     return genericBaseName(raw) === family.base;
   }
 
-  function rowMatches(row, families, logic, includeVariants, keywordTerms) {
+  function rowMatches(row, families, logic, includeVariants, keywordTerms, addition) {
     const cast = Array.isArray(row?.[1]) ? row[1] : [];
     const hits = families.map((family) => cast.some((name) => familyMatchesName(family, name, includeVariants)));
     let characterMatch = true;
@@ -252,7 +253,7 @@
     }
     if (!characterMatch) return false;
     if (!keywordTerms.length) return true;
-    const haystack = normalized(`${textFromMarkup(row?.[0])} ${textFromMarkup(row?.[2])}`);
+    const haystack = normalized(`${textFromMarkup(row?.[0])} ${textFromMarkup(row?.[2])} ${addition?.caption || ''} ${addition?.summaryZh || ''}`);
     return keywordTerms.every((term) => haystack.includes(term));
   }
 
@@ -282,17 +283,34 @@
         key === 'メモリア' ? loadMemoriaWikiLinks() : Promise.resolve(null)
       ]).then(([data, memoriaLinks]) => {
         if (!data || data.key !== key || !Array.isArray(data.rows) || data.rows.length !== meta.count) throw new Error(`${key} 数据无效或不完整。`);
-        return data.rows.map((row, rowIndex) => ({
+        const baseline = data.rows.map((row, rowIndex) => ({
           row,
           rowIndex,
           sourceHref: key === 'メモリア' ? memoriaLinks?.[String(rowIndex)]?.url || null : null
         }));
+        // Supplemental source rows have their own identity, never an old AIO row number.
+        return baseline.concat((meta.searchAdditions?.entries || []).map(addition => ({
+          row: addition.row, addition
+        })));
       }).catch((error) => {
         categoryCache.delete(key);
         throw error;
       }));
     }
     return categoryCache.get(key);
+  }
+
+  function confirmedChapter(scenario) {
+    // Preserve the actual script suffix; even neighboring chapters can reuse episode numbers.
+    const match = typeof scenario === 'string' && /^(\d+)-(\d+)(?:_[a-zA-Z0-9]+)?$/.exec(scenario);
+    if (!match) return null;
+    const storyId = match[1], anchor = `sec-${scenario}-${match[2]}`;
+    const reader = new URL(`reader/${storyId}`, RouteBridge?.readerBase?.() || 'https://magireader.pages.dev/');
+    reader.searchParams.set('section', anchor);
+    reader.hash = anchor;
+    const adv = new URL('https://magiaexedralive2dviewer.pages.dev/');
+    adv.search = new URLSearchParams({bridge:'1', advRenderer:'pixi-v2', story:storyId, section:scenario, readerVersion:'latest'}).toString();
+    return { storyId, reader:reader.href, adv:adv.href };
   }
 
   function localizeTitle(storyType, raw) {
@@ -521,20 +539,21 @@
         const row = tagged.row;
         const rowIndex = tagged.rowIndex;
         const titleInfo = localizeTitle(storyType, row?.[0]);
-        const routeLinks = RouteBridge?.links(categoryMeta(storyType)?.slug, rowIndex) || null;
-        const sourceHref = storyLink(storyType, row, titleInfo.display, titleInfo.original, tagged.sourceHref);
+        const addition = tagged.addition;
+        const routeLinks = addition ? confirmedChapter(addition.scenario) : RouteBridge?.links(categoryMeta(storyType)?.slug, rowIndex) || null;
+        const sourceHref = addition ? null : storyLink(storyType, row, titleInfo.display, titleInfo.original, tagged.sourceHref);
         const item = document.createElement('article');
         item.className = 'story-row-v7';
         // Original category + rowIndex, never the page-relative index.
         item.dataset.storyCategory = storyType;
-        item.dataset.storyRowIndex = String(rowIndex);
+        if (addition) item.dataset.storySupplementId = addition.id;
+        else item.dataset.storyRowIndex = String(rowIndex);
         const title = document.createElement('div');
         title.className = `story-title-v7${titleInfo.translated ? '' : ' story-untranslated-v7'}`;
-        const link = document.createElement('a');
-        link.href = routeLinks?.reader || sourceHref;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = titleInfo.display;
+        const href = routeLinks?.reader || sourceHref;
+        const link = document.createElement(href ? 'a' : 'span');
+        if (href) { link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+        link.textContent = addition ? `${titleInfo.display}（${addition.caption}）` : titleInfo.display;
         title.appendChild(link);
         if (titleInfo.original) {
           const original = document.createElement('small');
@@ -559,13 +578,18 @@
           actions.appendChild(routeAnchor('来源', sourceHref, 'source', '打开原始资料来源'));
         }
         if (actions.childElementCount) title.appendChild(actions);
+        if (addition && !routeLinks) {
+          const note = document.createElement('small');
+          note.textContent = addition.summaryZh;
+          title.appendChild(note);
+        }
         const cast = await renderCast(row?.[1]);
         if (!isCurrent()) return;
         item.append(title, cast);
         if (showSpoiler) {
           const summary = document.createElement('div');
           summary.className = 'story-summary-v7';
-          summary.textContent = textFromMarkup(row?.[2]) || '—';
+          summary.textContent = (addition?.scenario && addition.summaryZh) || textFromMarkup(row?.[2]) || '—';
           item.appendChild(summary);
         }
         list.appendChild(item);
@@ -646,7 +670,7 @@
         const matches = [];
         for (let index = 0; index < rows.length; index += 1) {
           const tagged = rows[index];
-          if (rowMatches(tagged.row, families, logic, includeVariants, keywordTerms)) matches.push(tagged);
+          if (rowMatches(tagged.row, families, logic, includeVariants, keywordTerms, tagged.addition)) matches.push(tagged);
           if (index % 128 === 0 && performance.now() - filterStarted >= RENDER_BUDGET_MS) {
             await yieldToBrowser();
             if (serial !== searchSerial) return;
