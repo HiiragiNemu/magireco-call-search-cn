@@ -690,7 +690,7 @@ body.call-screen-host-v7{overflow:hidden!important;background:#000!important}
 }
 .call-menu-float-v7 .menu .menulabel{font-size:15px!important;letter-spacing:.08em!important}
 .call-menu-float-v7 .menu .thismenu{
-  color:var(--call-accent-ink)!important;background:var(--call-accent)!important;box-shadow:var(--call-selected-shadow)!important;
+  color:var(--call-text)!important;background:var(--call-surface-raised)!important;
 }
 
 /* Compact Reader-like settings: only Reader's public effect choices + toolbar placement. */
@@ -711,7 +711,7 @@ body.call-screen-host-v7{overflow:hidden!important;background:#000!important}
 .call-fx-intro-v7{margin:0 0 7px;color:var(--call-muted)!important;font-size:.78rem;line-height:1.42}
 .call-fx-window-v7 fieldset{margin:7px 0;padding:8px 9px;border:1px solid var(--call-border)!important;background:var(--call-surface)!important;box-shadow:none!important}
 .call-fx-window-v7 legend{padding:0 4px;font-weight:800;color:var(--call-text)!important}
-.call-fx-toggle-row-v7{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding:4px 2px;border-bottom:1px solid color-mix(in srgb,var(--call-border) 40%,transparent)}
+.call-fx-toggle-row-v7{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;box-sizing:border-box;padding:5px 12px;border-bottom:1px solid color-mix(in srgb,var(--call-border) 40%,transparent)}
 .call-fx-toggle-row-v7:last-child{border-bottom:0}
 .call-fx-toggle-row-v7 input{width:19px;height:19px;margin:0;accent-color:var(--call-accent)}
 .call-fx-toggle-row-v7.is-fixed{opacity:.7}
@@ -1355,7 +1355,6 @@ html[data-call-preboot="false"]::after{
   .call-theme-option-v7[aria-pressed="true"],
   .call-fx-segment-v7 button[aria-pressed="true"],
   .call-global-menu-panel-v8 a[aria-current="page"],
-  .menu .thismenu,
   .runes-mask-toolbar-v9 [data-mask-mode].is-active
 ){
   color:var(--call-accent-ink)!important;
@@ -2885,7 +2884,11 @@ html:root[data-call-theme] body .header .menu {
   max-width:calc(100vw - 48px); box-shadow:0 4px 12px #0003;
 }
 html:root[data-call-theme] body .header .menu :is(li,a,.menulabel,.thismenu) { color:var(--call-text)!important; }
-html:root[data-call-theme] body .header .menu .thismenu { font-weight:700; border-left:2px solid var(--call-accent); }
+html:root[data-call-theme] body .header .menu .thismenu { /* A page marker, not an inverse button: the stripe indicates the current page. */
+  color:var(--call-text)!important; -webkit-text-fill-color:currentColor!important;
+  background:var(--call-surface-raised)!important; font-weight:700;
+  border-inline-start:3px solid var(--call-accent); padding-inline-start:12px;
+}
 html:root[data-call-theme] body .header .menu-icon:focus-visible { outline:2px solid var(--call-accent); outline-offset:3px; }
 
 /* Keep all lower-page actions inside the same optical signal, away from its edge. */
@@ -3116,4 +3119,15 @@ html:root[data-call-theme] body .call-jump-actions-v7 .call-rail-letter {
   display:block; font-family:inherit; font-size:1rem!important;
   font-weight:600; line-height:1; letter-spacing:0;
   color:inherit; text-shadow:inherit; pointer-events:none;
+}
+
+/* The three canvas actions share a box; inline display:none remains authoritative
+   when switching between relationship and height results. Use em for text zoom. */
+html:root[data-call-theme][data-call-crt-engine] body .call-display-root-v7 :is(input[type="button"],a[download],button).call-canvas-action {
+  display:inline-block; box-sizing:border-box; vertical-align:middle;
+  --call-canvas-key-height:max(44px, 2.5em);
+  inline-size:7em; min-block-size:var(--call-canvas-key-height)!important; block-size:var(--call-canvas-key-height);
+  margin:2px 0!important; padding:0 .4em!important;
+  font-family:inherit; font-size:1rem!important; font-weight:600!important;
+  line-height:calc(var(--call-canvas-key-height) - 2px)!important; text-align:center; white-space:nowrap;
 }

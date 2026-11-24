@@ -57,7 +57,7 @@ html:not([data-call-boot-released="true"]) .call-display-scroll-v7 {
 
 	<!-- “返回顶部”、“前往底部”按钮 -->
 	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="stylesheet" href="./myfile/theme-mode-v1.css?v=20260927-r19-day-glass&amp;rail=r23">
+  <link rel="stylesheet" href="./myfile/theme-mode-v1.css?v=20260927-r19-day-glass&amp;rail=r23&amp;ui=20261124-menu-controls">
 <link rel="stylesheet" href="./myfile/call-loading-v10.css?v=20260927-r19-day-glass">
 <link rel="stylesheet" href="./myfile/reader-controls-v12.css?v=20260928-r21-night-halo">
 <link rel="preload" as="image" href="./myfile/reader-textures/magi-tube-lens-512.png">
@@ -157,7 +157,7 @@ html:not([data-call-boot-released="true"]) .call-display-scroll-v7 {
 			<label for="menu-btn" class="menu-icon"><span class="navicon"></span></label>
 			<ul class="menu">
 				<li class="call-credit-notice">使用本工具二创，请注明工具作者以及提供工具链接。</li>
-				<li class="thismenu">称呼搜索</li>
+				<li class="thismenu" aria-current="page">称呼搜索</li>
 				<li class="menulabel">■Magia Exedra</li>
 				<li>
 					<a href="https://app.the-timeline.jp/2PACX-1vQSTMVQlcv7SnwCc8NZgGTKry8U5ZehODwgI-F_GPx0FWjJF0M41L_j2N3asfgtdt58NRxoIjc4NJcN">
@@ -751,10 +751,10 @@ html:not([data-call-boot-released="true"]) .call-display-scroll-v7 {
 					<option value="%" selected>%</option>
 					<option value="px">px</option>
 				</select> x 高 <input type="number" max="3000" style="width:60px" id="canvasHeight" value="400">px
-				<input type="button" value="设置" onClick="canvasSet();">
+				<input type="button" value="设置" onClick="canvasSet();" class="call-canvas-action">
 
-				<a href="" id="canvasImgLink" download="">保存为图片</a>
-				<button id="saveHeightChartBtn" style="display: none;" onclick="saveHeightChart()">保存身高图</button>
+				<a href="" id="canvasImgLink" class="call-canvas-action" download="">保存为图片</a>
+				<button id="saveHeightChartBtn" class="call-canvas-action" style="display: none;" onclick="saveHeightChart()">保存身高图</button>
 				<div id="callTextOptions" style="margin:8px 0; line-height:1.8;">
 					显示文本：
 					<label style="white-space:nowrap; margin-right:10px;"><input type="checkbox" id="callShowJapanese" checked onchange="refreshCallDisplay();">日文</label>
