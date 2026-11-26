@@ -6,7 +6,7 @@ const root = new URL('../', import.meta.url);
 const read = path => fs.readFileSync(new URL(path, root), 'utf8');
 const url = 'https://universal-adv-reader.pages.dev/apps/web';
 const label = '通用 ADV 剧情阅读网站';
-const version = 'ui-r16-universal-adv-20261019';
+const version = 'ui-r17-pixez-pulse-20261127';
 const shared = JSON.parse(read('public/myfile/hamburger-menu-v23.js').match(/const MENU = ("(?:\\.|[^"\\])*");/)[1]);
 
 for (const [name, html] of [['home menu', read('public/index.html')], ['shared menu', shared]]) {

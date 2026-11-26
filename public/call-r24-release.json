@@ -2,15 +2,15 @@
   "release": "call-r24-x-and-reliability-20260929",
   "scope": "Restore X; bounded same-version Call fallback; safe text; cancellation and recoverable search; 16 existing display cells and 2 additive work facets. No changes to AIO/Reader/L2D or story/source identities.",
   "sha256": {
-    "attendance.html": "59dea12ead1574a55614084be4cc3974e2310024a8d069a894713d4f5a5558b2",
+    "attendance.html": "871fac5518c5c4a483416c854f049b4622a8f968e460bccd0219fb47f87610c9",
     "call-r22-release.json": "e6f290681a512d7249196baf99ed5f496c5223707d5c37d0602472f42eb99a4b",
     "call-r23-release.json": "5ce1d2aac7b2c8fbb4bea41842a356343b0062473d4a6cc5bd70da2e77ee79e4",
-    "call_png.html": "91c8bb1e1e2cc134b74c779e1221cf2ea828f496722a56cd572ec3f5dc3bf2e3",
-    "cnt.html": "99e87a9c04dd0479a1e0fc24480a68fe94d88fca6745efe65529087364ee48a2",
-    "gachasim.html": "75b542dc6e5b31e2cec4bbc5823deeabbf1a12f0b888c02aa87583e1748e84f7",
-    "index.html": "d1364aa83ae94a493428358c7cc83200b71fde7810381db9673710bc95012ffe",
-    "index_png.html": "aa2ce3ec191bcc0572f1b6e0b8e43e929b22961375e40783222fef8c92640e49",
-    "json_open.html": "745772b9f4bf2e43de8d7328fd27504e94f46f286f514bc4d42f47a57fc554a0",
+    "call_png.html": "c1481c476f7b047ca48859e02159e7b30b7687c882df50c4c9e36d2adfb38c96",
+    "cnt.html": "757965016c8208594812b28f17c38a9d2d1f2250d28888fb3880388d6781f7f8",
+    "gachasim.html": "851071b85cf4ce3f6bfb19506aa385e11f3ab59028be68eb490c71b93e28294b",
+    "index.html": "c72fbe3602cb2949a662f2309ba72324434d4831b3cd685a109fe50d159ac913",
+    "index_png.html": "f28c9b7d8529ae740fc4ee39873ba2a858fc46e40befe5a2238f05b05d178fc3",
+    "json_open.html": "8f2dc4b923d37720ffea4c8b7c9ec61ba77dad71fafb276ba81f064eac14c14c",
     "myfile/attendance-app-v7.js": "6a55196ac7a4d4b1a73b595ac158d09e157ca7b0bd425a040eca2639065328b1",
     "myfile/callTable.js": "aa98531854c680066ae3e8683a9feb022b371dc415ae494a6146bfb78dc06f24",
     "myfile/charaAt.js": "c5221f32575138e5ff3efa4a2e17796f23e5d6992031dc121a941191745a1c0e",
@@ -19,11 +19,11 @@
     "myfile/story-title-editor-v2.js": "a6a93b7e8f082be93c725e8bc36b9ce684f81e32647d21b530480c1fd6ff9e3d",
     "myfile/theme-mode-v1.js": "3ce4d8b68a678d0aba196f41a02053eaa73a886e1a6f17be10d44cd5c3954646",
     "myfile/tools-suite.js": "ddf162fb0f1adb36d8a43afbe487980d633dc7d2fd60136c9fc3553676de244d",
-    "runes.html": "20e09c95be94724a6d3724b02f0d5721a5377640453be05fbc3efd83a1d82ade",
-    "story-title-editor.html": "452e5f9a298005525a08204ea26d4a4e54064cc60ee5e8b127f5092ab2987532",
-    "story.html": "3e760c74cce9ff9b9c9d4747b6902b35e6a893f2830cd7dcd720b9be7f3bb796",
+    "runes.html": "d32d0478bc83b5612a004bbf6afb74c1d51084a5e0662c17e46a756cc9aa2ed3",
+    "story-title-editor.html": "890e3271cff5022682017347b4143b1de15280646baf76db344a11a30d996651",
+    "story.html": "f26885acb5fe1923e27f687ffa73ec2a0e5380e6667d6b3d040faf31650c7063",
     "data/translation-audit-v5.json": "9d64dba9e489b81f314a7490551d88a5ef1e776ebbe7795801af24e37d668d2f",
-    "myfile/hamburger-menu-v23.js": "4b050d48ac0a2ee3e60e2ecbc4448972ef7515bdae68a15970ae4f1714725e57",
+    "myfile/hamburger-menu-v23.js": "0736e9cf1ae98002659e924a2e2731458b4adb55d5724d59195a7d1084160b92",
     "data/character-catalog.json": "d016a89412d8538432e59a42dce1c8b8ca649021ebe37e8b3ce7c037464601b7",
     "myfile/suite-v7.js": "36f87b44866ea3baa83b50b884b48e92eaa61e3ac1d0f12febb62345b790bb0c",
     "myfile/site-correction-v2.js": "2b8f0884383a4b3456f26c446f9d0fddf080f18621f314e73587dede6101e534",
@@ -35,7 +35,7 @@
   },
   "communityUpdate": {
     "group": "858083286",
-    "menuVersion": "ui-r16-universal-adv-20261019",
+    "menuVersion": "ui-r17-pixez-pulse-20261127",
     "scope": "Display/contact and cache version only; source data, AIO routing and playback unchanged."
   },
   "externalSiteUpdate": {
@@ -58,5 +58,11 @@
       "Ashley→更紗帆奈=ひみか"
     ],
     "audit": "docs/call-data-update-20261020.json"
+  },
+  "pixezPulseUpdate": {
+    "date": "2026-11-27",
+    "label": "Pixez Pulse · Pixiv 标签分析",
+    "url": "https://madeinmagius-site.pages.dev/pixez/",
+    "scope": "Add Pixez Pulse to home/shared tool menus and refresh their cache version."
   }
 }
